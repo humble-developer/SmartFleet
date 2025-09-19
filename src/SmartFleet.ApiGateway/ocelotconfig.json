@@ -1,0 +1,32 @@
+{
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/api/vehicles/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "smartfleet.vehicle",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/api/vehicles/{id}",
+      "UpstreamHttpMethod": [ "Get", "Post", "Put", "Delete", "Options" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/drivers/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "smartfleet.driver",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/api/drivers/{everything}",
+      "UpstreamHttpMethod": [ "Get", "Post", "Put", "Delete", "Options" ]
+    }
+  
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:9100"
+  }
+}
