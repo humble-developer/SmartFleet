@@ -19,11 +19,6 @@ builder.Services.AddSwaggerGen();
 
 
 
-
-//builder.Services.AddDbContext<DriverDbContext>(opt =>
-//    opt.UseSqlServer("Server=LAPTOP-PL9LR717\\MSSQLSERVER01;Database=DriverDb;Trusted_Connection=True;MultipleActiveResultSets=True;TrustServerCertificate=True;"));
-
-  
 var app = builder.Build();
 
 app.UseSwagger();

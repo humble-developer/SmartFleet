@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
+using System;
 using System.Collections.Concurrent;
-
+using System.Text;
 namespace SmartFleet.Common
 {
     // Simple in-memory idempotency store for demo purposes
@@ -15,8 +16,13 @@ namespace SmartFleet.Common
         public static void Cleanup()
         {
             var now = DateTime.UtcNow;
-            foreach (var kv in _store.Where(k=>k.Value < now).Select(k=>k.Key).ToList())
-                _store.TryRemove(kv, out _);//added by bv
+            foreach (var kv in _store)
+            {
+                if (kv.Value < now)
+                {
+                    _store.TryRemove(kv.Key, out _);
+                }
+            }
         }
     }
 }

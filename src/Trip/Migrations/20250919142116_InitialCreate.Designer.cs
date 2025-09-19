@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace SmartFleet.Trip.Migrations
 {
     [DbContext(typeof(TripWriteDb))]
-    [Migration("20250916152615_InitialCreate")]
+    [Migration("20250919142116_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

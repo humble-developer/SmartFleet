@@ -1,7 +1,7 @@
 services:
 # - ConnectionStrings__DefaultConnection=Server=host.docker.internal,1433;Database=AuthDb;User Id=YourLocalUser;Password=YourLocalPassword;TrustServerCertificate=True
   # environment:
-  #   - JWT_SECRET="nT4d8kX7b2zQeH9vR1sYwF6pZ0uJkL3m"
+  #  jwtsecretkey="33"
 
   sqlserver:
     container_name: sqlserver
@@ -39,6 +39,8 @@ services:
        - "5000:8080"
     environment:
       - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=VehicleDb;User Id=sa;Password=bhava!Passw0rd;TrustServerCertificate=True
+      - JWT_SECRET="B38A16D1-C130-41A4-A899-2392F791407430F94D47-1582-4417-879A-D43BB5689E90"
+
     depends_on:
       - sqlserver
     networks:
@@ -99,10 +101,13 @@ services:
      - "3000:8080"
     environment:
       - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=AuthDb;User Id=sa;Password=bhava!Passw0rd;TrustServerCertificate=True
+      - JWT_SECRET="B38A16D1-C130-41A4-A899-2392F791407430F94D47-1582-4417-879A-D43BB5689E90"
+
     depends_on:
       - sqlserver
     networks:
       - smartfleet-network
+  
 
   smartfleet.apigateway:
     container_name: smartfleet.apigateway

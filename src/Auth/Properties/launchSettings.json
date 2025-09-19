@@ -5,7 +5,8 @@
       "launchBrowser": true,
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "JWT_SECRET": "nT4d8kX7b2zQeH9vR1sYwF6pZ0uJkL3m"
+        // "JWT_SECRET": null,
+       // "JWT_SECRET": "B38A16D1-C130-41A4-A899-2392F791407430F94D47-1582-4417-879A-D43BB5689E90"
       },
       "applicationUrl": "https://localhost:52700;http://localhost:52701"
     },

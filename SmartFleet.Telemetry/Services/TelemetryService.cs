@@ -2,7 +2,7 @@
 using SmartFleet.Telemetry;
 namespace SmartFleet.Telemetry.Services
 {
-    public class TelemetryServiceImpl  : Telemetry.TelemetryBase
+    public class TelemetryService  : Telemetry.TelemetryBase
     {
         public override async Task StreamTelemetry(
        IAsyncStreamReader<TelemetryData> requestStream,

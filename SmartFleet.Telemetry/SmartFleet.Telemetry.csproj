@@ -10,9 +10,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- changed by bv -->
-  <Protobuf Include="Protos\greet.proto" GrpcServices="Server" /> 
+    <!-- changed by bv --> 
 	  <Protobuf Include="Protos\telemetry.proto" GrpcServices="Server" />
+	  <!--  <Protobuf Include="telemetry.proto" GrpcServices="Client" />-->
   </ItemGroup>
 
   <ItemGroup>
