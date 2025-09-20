@@ -8,7 +8,7 @@
         // "JWT_SECRET": null,
        // "JWT_SECRET": "B38A16D1-C130-41A4-A899-2392F791407430F94D47-1582-4417-879A-D43BB5689E90"
       },
-      "applicationUrl": "https://localhost:52700;http://localhost:52701"
+      "applicationUrl": "https://localhost:5101;http://localhost:5101"
     },
     "Container (Dockerfile)": {
       "commandName": "Docker",

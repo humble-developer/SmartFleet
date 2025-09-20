@@ -11,7 +11,8 @@
     "http": {
       "commandName": "Project",
       "launchBrowser": true,
-      "launchUrl": "weatherforecast",
+      // "launchUrl": "weatherforecast",
+      "launchUrl": "/vehicles",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
@@ -21,7 +22,8 @@
     "IIS Express": {
       "commandName": "IISExpress",
       "launchBrowser": true,
-      "launchUrl": "weatherforecast",
+      //"launchUrl": "weatherforecast",
+      "launchUrl": "vehicles",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }

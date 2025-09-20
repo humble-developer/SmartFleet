@@ -4,6 +4,7 @@ using Ocelot.DependencyInjection;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using System.Security.Claims;
 namespace SmartFleet.ApiGateway
 {
     public class Program
@@ -16,7 +17,7 @@ namespace SmartFleet.ApiGateway
             builder.Configuration.AddJsonFile("ocelotconfig.json");
             // Add services to the container.
             // JWT secret must match Auth service
-            var jwtSecret = builder.Configuration["JWT_SECRET"] ?? "FallbackSecret";
+            var jwtSecret = builder.Configuration["JWT_SECRET"] ?? "SuperSecretKey12345";
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                .AddJwtBearer(options =>
                {
@@ -26,7 +27,7 @@ namespace SmartFleet.ApiGateway
                        ValidateAudience = false,
                        ValidateIssuerSigningKey = true,
                        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret)),
-                       RoleClaimType = "role"
+                       RoleClaimType = ClaimTypes.Role
                    };
                });
             builder.Services.AddAuthorization();

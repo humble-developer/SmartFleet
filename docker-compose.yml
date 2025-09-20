@@ -8,22 +8,25 @@ services:
     image: mcr.microsoft.com/mssql/server:2022-latest
     environment:
       - ACCEPT_EULA=Y
-      - SA_PASSWORD=123
+      # TODO_CUSTOMIZE: Change SQL Server password for your environment
+      - SA_PASSWORD=SmartFleet123!
     ports:
       - "1433:1433"
     networks:
       - smartfleet-network
 
-  smartfleet.trip:
-    container_name: smartfleet.trip
-    image: ${DOCKER_REGISTRY-}smartfleettrip
+  smartfleet.auth:
+    container_name: smartfleet.auth
+    image: ${DOCKER_REGISTRY-}smartfleetauth
     build:
       context: .
-      dockerfile: src/Trip/Dockerfile
+      dockerfile: src/Auth/Dockerfile
     ports:
-        - "8000:8080"
+     - "3000:8080"
     environment:
-      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=TripDb;User Id=sa;Password=bhava!Passw0rd;TrustServerCertificate=True
+      # TODO_CUSTOMIZE: Update connection string and JWT secret for your environment
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=AuthDb;User Id=sa;Password=SmartFleet123!;TrustServerCertificate=True
+      - JWT_SECRET=B38A16D1-C130-41A4-A899-2392F791407430F94D47-1582-4417-879A-D43BB5689E90
     depends_on:
       - sqlserver
     networks:
@@ -36,11 +39,10 @@ services:
       context: .
       dockerfile: src/Vehicle/Dockerfile
     ports:
-       - "5000:8080"
+       - "5001:8080"
     environment:
-      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=VehicleDb;User Id=sa;Password=bhava!Passw0rd;TrustServerCertificate=True
-      - JWT_SECRET="B38A16D1-C130-41A4-A899-2392F791407430F94D47-1582-4417-879A-D43BB5689E90"
-
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=VehicleDb;User Id=sa;Password=SmartFleet123!;TrustServerCertificate=True
+      - JWT_SECRET=B38A16D1-C130-41A4-A899-2392F791407430F94D47-1582-4417-879A-D43BB5689E90
     depends_on:
       - sqlserver
     networks:
@@ -55,22 +57,7 @@ services:
     ports:
     - "4000:8080"
     environment:
-      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=TelemetryDb;User Id=sa;Password=bhava!Passw0rd;TrustServerCertificate=True
-    depends_on:
-      - sqlserver
-    networks:
-      - smartfleet-network
-
-  smartfleet.notification:
-    container_name: smartfleet.notification
-    image: ${DOCKER_REGISTRY-}smartfleetnotification
-    build:
-      context: .
-      dockerfile: src/Notification/Dockerfile
-    ports:
-        - "7000:8080"
-    environment:
-      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=NotificationDb;User Id=sa;Password=bhava!Passw0rd;TrustServerCertificate=True
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=TelemetryDb;User Id=sa;Password=SmartFleet123!;TrustServerCertificate=True
     depends_on:
       - sqlserver
     networks:
@@ -85,29 +72,45 @@ services:
     ports:
       - "6000:8080"
     environment:
-      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=DriverDb;User Id=sa;Password=bhava!Passw0rd;TrustServerCertificate=True
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=DriverDb;User Id=sa;Password=SmartFleet123!;TrustServerCertificate=True
+      - JWT_SECRET=B38A16D1-C130-41A4-A899-2392F791407430F94D47-1582-4417-879A-D43BB5689E90
     depends_on:
       - sqlserver
     networks:
       - smartfleet-network
 
-  smartfleet.auth:
-    container_name: smartfleet.auth
-    image: ${DOCKER_REGISTRY-}smartfleetauth
+  smartfleet.trip:
+    container_name: smartfleet.trip
+    image: ${DOCKER_REGISTRY-}smartfleettrip
     build:
       context: .
-      dockerfile: src/Auth/Dockerfile
+      dockerfile: src/Trip/Dockerfile
     ports:
-     - "3000:8080"
+        - "8000:8080"
     environment:
-      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=AuthDb;User Id=sa;Password=bhava!Passw0rd;TrustServerCertificate=True
-      - JWT_SECRET="B38A16D1-C130-41A4-A899-2392F791407430F94D47-1582-4417-879A-D43BB5689E90"
-
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=TripDb;User Id=sa;Password=SmartFleet123!;TrustServerCertificate=True
+      - ConnectionStrings__ReadConnection=Server=sqlserver,1433;Database=TripReadDb;User Id=sa;Password=SmartFleet123!;TrustServerCertificate=True
+      - JWT_SECRET=B38A16D1-C130-41A4-A899-2392F791407430F94D47-1582-4417-879A-D43BB5689E90
     depends_on:
       - sqlserver
     networks:
       - smartfleet-network
-  
+
+  smartfleet.notification:
+    container_name: smartfleet.notification
+    image: ${DOCKER_REGISTRY-}smartfleetnotification
+    build:
+      context: .
+      dockerfile: src/Notification/Dockerfile
+    ports:
+        - "7001:8080"
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=NotificationDb;User Id=sa;Password=SmartFleet123!;TrustServerCertificate=True
+      - JWT_SECRET=B38A16D1-C130-41A4-A899-2392F791407430F94D47-1582-4417-879A-D43BB5689E90
+    depends_on:
+      - sqlserver
+    networks:
+      - smartfleet-network
 
   smartfleet.apigateway:
     container_name: smartfleet.apigateway
@@ -116,14 +119,16 @@ services:
       context: .
       dockerfile: src/SmartFleet.ApiGateway/Dockerfile
     ports:
-     - "9100:8080"
+     - "9000:8080"
+    environment:
+      - JWT_SECRET=B38A16D1-C130-41A4-A899-2392F791407430F94D47-1582-4417-879A-D43BB5689E90
     depends_on:
-      - smartfleet.driver
-      - smartfleet.vehicle
-      - smartfleet.trip
-      - smartfleet.telemetry
-      - smartfleet.notification
       - smartfleet.auth
+      - smartfleet.vehicle
+      - smartfleet.telemetry
+      - smartfleet.driver
+      - smartfleet.trip
+      - smartfleet.notification
     networks:
       - smartfleet-network
 

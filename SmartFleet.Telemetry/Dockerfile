@@ -9,7 +9,8 @@ EXPOSE 8081
 
 
 # This stage is used to build the service project
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+# Force x64 platform for gRPC tools compatibility across ARM64 and x64 systems
+FROM --platform=linux/amd64 mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["SmartFleet.Telemetry/SmartFleet.Telemetry.csproj", "SmartFleet.Telemetry/"]
